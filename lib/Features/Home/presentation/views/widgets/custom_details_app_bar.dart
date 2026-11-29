@@ -1,3 +1,4 @@
+import 'package:bookly_app/core/utils/service_leactor.dart';
 import 'package:flutter/material.dart';
 
 class CustomBookDetailsAppBar extends StatelessWidget {
@@ -10,7 +11,12 @@ class CustomBookDetailsAppBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            icon: Icon(Icons.close),
+          ),
           IconButton(
             onPressed: () {},
             icon: Icon(Icons.shopping_cart_checkout_sharp),

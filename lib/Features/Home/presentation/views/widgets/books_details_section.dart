@@ -21,7 +21,7 @@ class BookDetailsSection extends StatelessWidget {
         ),
         CustomDetailsTextsView(bookModel: bookModel),
         SizedBox(height: 15),
-        BooksActions(),
+        BooksActions(bookModel: bookModel),
       ],
     );
   }
