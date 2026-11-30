@@ -1,6 +1,6 @@
 import 'package:bookly_app/Features/Home/data/model/book_model/book_model.dart';
 import 'package:bookly_app/Features/Home/presentation/views/widgets/custom_button.dart';
-import 'package:bookly_app/core/function/custom_lunch_url.dart';
+import 'package:bookly_app/core/function/custom_launch_url.dart';
 import 'package:flutter/material.dart';
 
 class BooksActions extends StatelessWidget {
@@ -26,7 +26,7 @@ class BooksActions extends StatelessWidget {
           Expanded(
             child: CustomButton(
               onPressed: () async {
-                customLunchUri(context, bookModel.accessInfo?.webReaderLink);
+                customLaunchUri(context, bookModel.accessInfo?.webReaderLink);
               },
               backgroundColor: Color(0xffEf8262),
               text: checkText(bookModel),

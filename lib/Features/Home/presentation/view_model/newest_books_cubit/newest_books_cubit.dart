@@ -3,22 +3,22 @@ import 'package:bookly_app/Features/Home/data/model/book_model/book_model.dart';
 import 'package:bookly_app/Features/Home/data/repos/home_repo.dart';
 import 'package:equatable/equatable.dart';
 
-part 'newset_books_state.dart';
+part 'newest_books_state.dart';
 
-class NewsetBooksCubit extends Cubit<NewsetBooksState> {
-  NewsetBooksCubit(this.homeRepo) : super(NewsetBooksInitial());
+class NewestBooksCubit extends Cubit<NewestBooksState> {
+  NewestBooksCubit(this.homeRepo) : super(NewestBooksInitial());
 
   final HomeRepo homeRepo;
 
-  Future<void> featchNewsetBooks() async {
-    emit(NewsetBooksLoading());
+  Future<void> fetchNewestBooks() async {
+    emit(NewestBooksLoading());
     var result = await homeRepo.fetchFeaturedBooks();
     result.fold(
       (failure) {
-        emit(NewsetBooksFailure(failure.errorMessage));
+        emit(NewestBooksFailure(failure.errorMessage));
       },
       (books) {
-        emit(NewsetBooksSucsses(books));
+        emit(NewestBooksSuccess(books));
       },
     );
   }

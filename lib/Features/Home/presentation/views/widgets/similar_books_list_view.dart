@@ -1,4 +1,4 @@
-import 'package:bookly_app/Features/Home/presentation/view_model/similer_books_cubit/similer_books_cubit.dart';
+import 'package:bookly_app/Features/Home/presentation/view_model/similar_books_cubit/similar_books_cubit.dart';
 import 'package:bookly_app/Features/Home/presentation/views/widgets/custom_list_view_item.dart';
 import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:bookly_app/core/widgets/custom_error_widget.dart';
@@ -7,14 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class SimilerBooksListView extends StatelessWidget {
-  const SimilerBooksListView({super.key});
+class SimilarBooksListView extends StatelessWidget {
+  const SimilarBooksListView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SimilerBooksCubit, SimilerBooksState>(
+    return BlocBuilder<SimilarBooksCubit, SimilarBooksState>(
       builder: (context, state) {
-        if (state is SimilerBooksSucsses) {
+        if (state is SimilarBooksSuccess) {
           return SizedBox(
             height: MediaQuery.of(context).size.height * 0.15,
             child: ListView.builder(
@@ -44,7 +44,7 @@ class SimilerBooksListView extends StatelessWidget {
               },
             ),
           );
-        } else if (state is SimilerBooksFailure) {
+        } else if (state is SimilarBooksFailure) {
           return CustomErrorWidget(state.errorMessage);
         } else {
           return SimilarBooksShimmer();

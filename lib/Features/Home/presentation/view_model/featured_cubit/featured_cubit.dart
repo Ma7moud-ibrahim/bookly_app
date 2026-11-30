@@ -10,7 +10,7 @@ class FeaturedCubit extends Cubit<FeathuredCubitState> {
 
   final HomeRepo homeRepo;
 
-  Future<void> featchFeaturedBooks() async {
+  Future<void> fetchFeaturedBooks() async {
     emit(FeathuredCubitLoading());
     var result = await homeRepo.fetchFeaturedBooks();
     result.fold(

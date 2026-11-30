@@ -6,9 +6,7 @@ import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
 
-void setupServiceLeactor() {
+void setupServiceLocator() {
   getIt.registerSingleton<ApiService>(ApiService(Dio()));
-  getIt.registerSingleton<HomeRepo>(
-    HomeRepoImpl(getIt.get<ApiService>()),
-  );
+  getIt.registerSingleton<HomeRepo>(HomeRepoImpl(getIt.get<ApiService>()));
 }

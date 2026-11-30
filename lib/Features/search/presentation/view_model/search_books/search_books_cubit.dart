@@ -9,7 +9,7 @@ class SearchBooksCubit extends Cubit<SearchBooksState> {
   SearchBooksCubit({required this.homeRepo}) : super(SearchBooksInitial());
   final HomeRepo homeRepo;
 
-  Future<void> featchSearchBooks({required String title}) async {
+  Future<void> fetchSearchBooks({required String title}) async {
     if (title.trim().isEmpty) {
       emit(SearchBooksFailure('No title is available for this book.'));
       return;
@@ -23,7 +23,7 @@ class SearchBooksCubit extends Cubit<SearchBooksState> {
         emit(SearchBooksFailure(failure.errorMessage));
       },
       (books) {
-        emit(SearchBooksSucsses(books));
+        emit(SearchBooksSuccess(books));
       },
     );
   }

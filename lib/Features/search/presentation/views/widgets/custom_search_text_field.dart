@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bookly_app/Features/search/presentation/view_model/search_books/search_books_cubit.dart';
 
-class CustomSearchTextFeild extends StatefulWidget {
-  const CustomSearchTextFeild({super.key});
+class CustomSearchTextField extends StatefulWidget {
+  const CustomSearchTextField({super.key});
 
   @override
-  State<CustomSearchTextFeild> createState() => _CustomSearchTextFeildState();
+  State<CustomSearchTextField> createState() => _CustomSearchTextFieldState();
 }
 
-class _CustomSearchTextFeildState extends State<CustomSearchTextFeild> {
+class _CustomSearchTextFieldState extends State<CustomSearchTextField> {
   final TextEditingController _controller = TextEditingController();
 
   @override
@@ -42,7 +42,7 @@ class _CustomSearchTextFeildState extends State<CustomSearchTextFeild> {
     if (query.isEmpty) return;
 
     FocusScope.of(context).unfocus();
-    context.read<SearchBooksCubit>().featchSearchBooks(title: query);
+    context.read<SearchBooksCubit>().fetchSearchBooks(title: query);
   }
 
   OutlineInputBorder _buildBorder() {

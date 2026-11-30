@@ -14,7 +14,7 @@ class SearchBooksListView extends StatelessWidget {
       builder: (context, state) {
         if (state is SearchBooksInitial) {
           return const Center(child: Text('Search for a book'));
-        } else if (state is SearchBooksSucsses) {
+        } else if (state is SearchBooksSuccess) {
           if (state.books.isEmpty) {
             return const Center(child: Text('No books found'));
           }

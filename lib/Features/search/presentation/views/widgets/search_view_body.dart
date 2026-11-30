@@ -1,4 +1,4 @@
-import 'package:bookly_app/Features/search/presentation/views/widgets/custom_search_text_feild.dart';
+import 'package:bookly_app/Features/search/presentation/views/widgets/custom_search_text_field.dart';
 import 'package:bookly_app/Features/search/presentation/views/widgets/search_books_list_view.dart';
 import 'package:bookly_app/core/utils/text_styles.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +17,7 @@ class SearchViewBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 50),
-                CustomSearchTextFeild(),
+                CustomSearchTextField(),
                 SizedBox(height: 20),
                 Text('Search Results', style: Styles.textStyle20),
                 SizedBox(height: 10),

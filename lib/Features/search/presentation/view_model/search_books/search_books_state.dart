@@ -11,10 +11,10 @@ final class SearchBooksInitial extends SearchBooksState {}
 
 final class SearchBooksLoading extends SearchBooksState {}
 
-final class SearchBooksSucsses extends SearchBooksState {
+final class SearchBooksSuccess extends SearchBooksState {
   final List<BookModel> books;
 
-  const SearchBooksSucsses(this.books);
+  const SearchBooksSuccess(this.books);
 }
 
 final class SearchBooksFailure extends SearchBooksState {

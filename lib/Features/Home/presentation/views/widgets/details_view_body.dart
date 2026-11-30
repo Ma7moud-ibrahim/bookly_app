@@ -1,8 +1,8 @@
 import 'package:bookly_app/Features/Home/data/model/book_model/book_model.dart';
 import 'package:bookly_app/Features/Home/presentation/views/widgets/books_details_section.dart';
 import 'package:bookly_app/Features/Home/presentation/views/widgets/custom_details_app_bar.dart';
-import 'package:bookly_app/Features/Home/presentation/views/widgets/not_strecth_scroll_bahavior.dart';
-import 'package:bookly_app/Features/Home/presentation/views/widgets/similer_books_list_view.dart';
+import 'package:bookly_app/Features/Home/presentation/views/widgets/not_stretch_scroll_behavior.dart';
+import 'package:bookly_app/Features/Home/presentation/views/widgets/similar_books_list_view.dart';
 import 'package:bookly_app/core/utils/text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -33,7 +33,7 @@ class DetailsViewBody extends StatelessWidget {
                 const SizedBox(height: 10),
                 const Padding(
                   padding: EdgeInsets.only(left: 35),
-                  child: SimilerBooksListView(),
+                  child: SimilarBooksListView(),
                 ),
                 const SizedBox(height: 24),
               ],
