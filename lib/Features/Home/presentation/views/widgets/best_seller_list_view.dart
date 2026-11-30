@@ -1,5 +1,5 @@
 import 'package:bookly_app/Features/Home/presentation/view_model/newset_books_cubit/newset_books_cubit.dart';
-import 'package:bookly_app/Features/Home/presentation/views/widgets/best_seller_list_view_item.dart';
+import 'package:bookly_app/Features/Home/presentation/views/widgets/books_list_view_item.dart';
 import 'package:bookly_app/core/widgets/best_seller_books_shimmer.dart';
 import 'package:bookly_app/core/widgets/custom_error_widget.dart';
 import 'package:flutter/material.dart';

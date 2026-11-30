@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bookly_app/Features/Splash/presentation/views/widgets/sliding_text.dart';
 import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:bookly_app/core/utils/assets.dart';
@@ -15,6 +17,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
     with SingleTickerProviderStateMixin {
   late AnimationController animationController;
   late Animation<Offset> slidenAnimation;
+  Timer? navigationTimer;
 
   @override
   void initState() {
@@ -26,8 +29,9 @@ class _SplashViewBodyState extends State<SplashViewBody>
 
   @override
   void dispose() {
-    super.dispose();
+    navigationTimer?.cancel();
     animationController.dispose();
+    super.dispose();
   }
 
   @override
@@ -61,7 +65,8 @@ class _SplashViewBodyState extends State<SplashViewBody>
   }
 
   void navigatToHome() {
-    Future.delayed(Duration(seconds: 6), () {
+    navigationTimer = Timer(const Duration(seconds: 6), () {
+      if (!mounted) return;
       context.pushNamed(AppRouter.kHomeView);
     });
   }

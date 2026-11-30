@@ -2,7 +2,6 @@ import 'package:bookly_app/Features/Home/data/model/book_model/book_model.dart';
 import 'package:bookly_app/Features/Home/presentation/views/widgets/custom_button.dart';
 import 'package:bookly_app/core/function/custom_lunch_url.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class BooksActions extends StatelessWidget {
   const BooksActions({super.key, required this.bookModel});

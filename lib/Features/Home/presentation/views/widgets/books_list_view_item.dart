@@ -12,6 +12,12 @@ class BooksListViewItem extends StatelessWidget {
   final BookModel bookModel;
   @override
   Widget build(BuildContext context) {
+    final title = bookModel.volumeInfo.title ?? 'Untitled';
+    final authors = bookModel.volumeInfo.authors;
+    final author = authors == null || authors.isEmpty
+        ? 'Unknown author'
+        : authors.first;
+
     return GestureDetector(
       onTap: () {
         context.pushNamed(AppRouter.kDetailsView, extra: bookModel);
@@ -33,7 +39,7 @@ class BooksListViewItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    bookModel.volumeInfo.title!,
+                    title,
                     style: Styles.textStyle20.copyWith(
                       fontFamily: kGtSectraFine,
                     ),
@@ -41,10 +47,7 @@ class BooksListViewItem extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    bookModel.volumeInfo.authors![0],
-                    style: Styles.textStyle16,
-                  ),
+                  Text(author, style: Styles.textStyle16),
                   const SizedBox(height: 8),
                   BookReating(
                     reating: bookModel.volumeInfo.ratingsCount ?? 0,

@@ -71,4 +71,26 @@ class HomeRepoImpl extends HomeRepo {
       return left(ServerFailure('Unexpected error: $e'));
     }
   }
+
+  @override
+  Future<Either<Failures, List<BookModel>>> fetchSearchBooks({
+    required String title,
+  }) async {
+    try {
+      final q = Uri.encodeQueryComponent('intitle:${title.trim()}');
+      var data = await apiService.get(
+        endPoint: 'volumes?q=$q&maxResults=20&orderBy=relevance',
+      );
+      List<BookModel> books = [];
+      for (var item in (data['items'] ?? [])) {
+        final book = BookModel.fromJson(item as Map<String, dynamic>);
+        books.add(book);
+      }
+      return right(books);
+    } on DioException catch (e) {
+      return left(ServerFailure.fromDioError(e));
+    } catch (e) {
+      return left(ServerFailure('Unexpected error: $e'));
+    }
+  }
 }

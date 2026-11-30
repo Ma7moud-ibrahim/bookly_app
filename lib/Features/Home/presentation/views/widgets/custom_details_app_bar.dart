@@ -1,4 +1,3 @@
-import 'package:bookly_app/core/utils/service_leactor.dart';
 import 'package:flutter/material.dart';
 
 class CustomBookDetailsAppBar extends StatelessWidget {
