@@ -12,6 +12,16 @@ A Flutter app for browsing and discovering free e-books, powered by the Google B
 - Book search with live results
 - Shimmer loading placeholders and graceful error states
 
+## Screenshots
+
+| Splash | Home (loading) | Home | Details (loading) |
+|:-:|:-:|:-:|:-:|
+| <img src="assets/screenshots/01_splash.jpg" width="200" alt="Splash"> | <img src="assets/screenshots/02_home_loading.jpg" width="200" alt="Home (loading)"> | <img src="assets/screenshots/03_home.jpg" width="200" alt="Home"> | <img src="assets/screenshots/04_details_loading.jpg" width="200" alt="Details (loading)"> |
+
+| Details | Search (empty) | Search (loading) | Search results |
+|:-:|:-:|:-:|:-:|
+| <img src="assets/screenshots/05_details.jpg" width="200" alt="Details"> | <img src="assets/screenshots/06_search_empty.jpg" width="200" alt="Search (empty)"> | <img src="assets/screenshots/07_search_loading.jpg" width="200" alt="Search (loading)"> | <img src="assets/screenshots/08_search_results.jpg" width="200" alt="Search results"> |
+
 ## Tech Stack
 
 - **State management:** flutter_bloc / bloc (Cubits)
